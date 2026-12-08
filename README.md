@@ -22,7 +22,7 @@ You need [uv](https://docs.astral.sh/uv/) and a Claude API key from the [Claude 
 
 ```sh
 export ANTHROPIC_API_KEY=your-api-key
-uv run pytest -q          # 4 passed, no API calls
+uv run pytest -q          # 5 passed, no API calls
 uv run agent.py           # asks about CertificateExpiresSoon
 uv run triage.py          # checks the current alerts
 uv run evals.py           # 5/5 passed
