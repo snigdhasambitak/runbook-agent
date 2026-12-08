@@ -1,7 +1,6 @@
 """Known-answer checks: run the agent on fixed questions and check what it did, not how it worded it."""
 import asyncio
 import json
-from pathlib import Path
 
 import hooks
 import oncall
