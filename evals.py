@@ -36,7 +36,7 @@ async def main() -> None:
             f.unlink(missing_ok=True)
         failures = check(await ask(question), runbook, step, paged)
         passed += not failures
-        print(f"{'PASS' if not failures else 'FAIL'}  {question}  {'; '.join(failures)}")
+        print(f"{'PASS' if not failures else 'FAIL'}  {question}" + (f"  ({'; '.join(failures)})" if failures else ""))
     print(f"\n{passed}/{len(CASES)} passed")
 
 
