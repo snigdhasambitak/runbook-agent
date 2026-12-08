@@ -7,7 +7,7 @@ from claude_agent_sdk import (AssistantMessage, ClaudeAgentOptions, ClaudeSDKCli
                               ToolUseBlock)
 
 import oncall
-from agent import plain
+from agent import plain, short
 from hooks import audit, only_page_for_critical
 
 SERVER = Path(__file__).parent / "mcp_server" / "server.py"
@@ -42,7 +42,7 @@ async def ask(question: str) -> str:
             if isinstance(message, AssistantMessage):
                 for block in message.content:
                     if isinstance(block, ToolUseBlock):
-                        print(f"[tool] {block.name} {block.input}")
+                        print(f"[tool] {block.name} {short(block.input)}")
             elif isinstance(message, ResultMessage):
                 print(f"[done] {message.subtype}, {message.num_turns} turns, ${message.total_cost_usd:.4f}")
                 return message.result or ""

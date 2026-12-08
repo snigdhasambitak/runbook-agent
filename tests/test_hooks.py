@@ -32,3 +32,9 @@ def test_plain_drops_bold_and_fences():
     from agent import plain
     assert plain("**Step 1:**\n```\nkubectl get certificate -A\n```") == "Step 1:\nkubectl get certificate -A"
     assert plain("1. Find it:\n   ```\n   du -xh /\n   ```") == "1. Find it:\n   du -xh /"
+
+
+def test_short_keeps_tool_input_on_one_line():
+    from agent import short
+    assert short({"query": "disk"}) == '{"query": "disk"}'
+    assert short({"reason": "x" * 100}) == '{"reason": "' + "x" * 45 + '...'
