@@ -2,7 +2,7 @@
 
 An on-call agent built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) for Python. It uses the runbook MCP server from [mcp-server-from-scratch](https://github.com/snigdhasambitak/mcp-server-from-scratch) to find the right runbook for an alert and tell you the first step.
 
-Walkthrough: coming soon on [snigdhasambit.com](https://snigdhasambit.com/blog/).
+Walkthrough: [Turn Your MCP Server Into an Agent You Can Trust](https://snigdhasambit.com/blog/agent-sdk-from-scratch/)
 
 ## What is in it
 
