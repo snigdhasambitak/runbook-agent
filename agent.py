@@ -15,7 +15,7 @@ def plain(markdown: str) -> str:
     return "\n".join(line for line in markdown.replace("**", "").splitlines() if not line.lstrip().startswith("```"))
 
 
-def short(tool_input: dict, width: int = 60) -> str:
+def short(tool_input: dict, width: int = 64) -> str:
     """One tool call's input on one short line."""
     text = json.dumps(tool_input)
     return text if len(text) <= width else text[: width - 3] + "..."

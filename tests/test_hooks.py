@@ -37,4 +37,4 @@ def test_plain_drops_bold_and_fences():
 def test_short_keeps_tool_input_on_one_line():
     from agent import short
     assert short({"query": "disk"}) == '{"query": "disk"}'
-    assert short({"reason": "x" * 100}) == '{"reason": "' + "x" * 45 + '...'
+    assert short({"reason": "x" * 100}) == '{"reason": "' + "x" * 49 + '...'
