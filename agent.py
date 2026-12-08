@@ -8,6 +8,12 @@ from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, ResultMessage
 SERVER = Path(__file__).parent / "mcp_server" / "server.py"
 RESOURCE_TOOLS = ["ListMcpResourcesTool", "ReadMcpResourceTool"]
 
+
+def plain(markdown: str) -> str:
+    """Drop bold marks and code fences so the answer reads cleanly in a terminal."""
+    return "\n".join(line for line in markdown.replace("**", "").splitlines() if not line.startswith("```"))
+
+
 options = ClaudeAgentOptions(
     model="claude-opus-5-5",
     mcp_servers={"runbooks": {"command": sys.executable, "args": [str(SERVER)]}},
@@ -28,7 +34,7 @@ async def main(question: str) -> None:
                 if isinstance(block, ToolUseBlock):
                     print(f"[tool] {block.name} {block.input}")
         elif isinstance(message, ResultMessage):
-            print(f"\n{message.result}\n\n[done] {message.subtype}, {message.num_turns} turns, ${message.total_cost_usd:.4f}")
+            print(f"\n{plain(message.result)}\n\n[done] {message.subtype}, {message.num_turns} turns, ${message.total_cost_usd:.4f}")
 
 
 if __name__ == "__main__":

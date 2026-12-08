@@ -7,6 +7,7 @@ from claude_agent_sdk import (AssistantMessage, ClaudeAgentOptions, ClaudeSDKCli
                               ToolUseBlock)
 
 import oncall
+from agent import plain
 from hooks import audit, only_page_for_critical
 
 SERVER = Path(__file__).parent / "mcp_server" / "server.py"
@@ -49,4 +50,4 @@ async def ask(question: str) -> str:
 
 
 if __name__ == "__main__":
-    print(asyncio.run(ask(" ".join(sys.argv[1:]) or "Check the current alerts and tell me what to do first for each.")))
+    print(plain(asyncio.run(ask(" ".join(sys.argv[1:]) or "Check the current alerts and tell me what to do first for each."))))

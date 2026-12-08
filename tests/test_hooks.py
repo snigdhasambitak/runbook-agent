@@ -26,3 +26,8 @@ def test_audit_writes_one_line_per_call(tmp_path, monkeypatch):
     monkeypatch.setattr(hooks, "AUDIT", tmp_path / "audit.jsonl")
     asyncio.run(hooks.audit({"tool_name": "mcp__runbooks__search_runbooks", "tool_input": {"query": "disk"}}, None, None))
     assert json.loads(hooks.AUDIT.read_text()) == {"tool": "mcp__runbooks__search_runbooks", "input": {"query": "disk"}}
+
+
+def test_plain_drops_bold_and_fences():
+    from agent import plain
+    assert plain("**Step 1:**\n```\nkubectl get certificate -A\n```") == "Step 1:\nkubectl get certificate -A"
