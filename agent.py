@@ -11,7 +11,7 @@ RESOURCE_TOOLS = ["ListMcpResourcesTool", "ReadMcpResourceTool"]
 
 def plain(markdown: str) -> str:
     """Drop bold marks and code fences so the answer reads cleanly in a terminal."""
-    return "\n".join(line for line in markdown.replace("**", "").splitlines() if not line.startswith("```"))
+    return "\n".join(line for line in markdown.replace("**", "").splitlines() if not line.lstrip().startswith("```"))
 
 
 options = ClaudeAgentOptions(

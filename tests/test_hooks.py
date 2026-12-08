@@ -31,3 +31,4 @@ def test_audit_writes_one_line_per_call(tmp_path, monkeypatch):
 def test_plain_drops_bold_and_fences():
     from agent import plain
     assert plain("**Step 1:**\n```\nkubectl get certificate -A\n```") == "Step 1:\nkubectl get certificate -A"
+    assert plain("1. Find it:\n   ```\n   du -xh /\n   ```") == "1. Find it:\n   du -xh /"
