@@ -1,0 +1,21 @@
+[project]
+name = "runbook-agent"
+version = "0.1.0"
+description = "An on-call agent built with the Claude Agent SDK on top of a runbook MCP server"
+authors = [
+    { name = "Snigdha Sambit Aryakumar", email = "snigdha.sambit.ak@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "claude-agent-sdk>=0.2.190",
+    "mcp==2.3.0",
+]
+
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

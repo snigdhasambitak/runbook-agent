@@ -1,0 +1,28 @@
+import asyncio
+import json
+
+import hooks
+
+
+def guard(alert: str) -> dict:
+    return asyncio.run(hooks.only_page_for_critical({"tool_input": {"alert": alert, "reason": "test"}}, None, None))
+
+
+def test_critical_alert_may_page():
+    assert guard("NodeDiskUsageHigh") == {}
+
+
+def test_warning_alert_is_denied():
+    decision = guard("CertificateExpiresSoon")["hookSpecificOutput"]
+    assert decision["permissionDecision"] == "deny"
+    assert decision["permissionDecisionReason"] == "CertificateExpiresSoon is not critical. Only critical alerts page a person."
+
+
+def test_unknown_alert_is_denied():
+    assert guard("MadeUpAlert")["hookSpecificOutput"]["permissionDecision"] == "deny"
+
+
+def test_audit_writes_one_line_per_call(tmp_path, monkeypatch):
+    monkeypatch.setattr(hooks, "AUDIT", tmp_path / "audit.jsonl")
+    asyncio.run(hooks.audit({"tool_name": "mcp__runbooks__search_runbooks", "tool_input": {"query": "disk"}}, None, None))
+    assert json.loads(hooks.AUDIT.read_text()) == {"tool": "mcp__runbooks__search_runbooks", "input": {"query": "disk"}}

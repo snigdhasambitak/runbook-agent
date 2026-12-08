@@ -1,0 +1,4 @@
+audit.jsonl
+pages.log
+.venv/
+__pycache__/
